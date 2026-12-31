@@ -78,10 +78,12 @@ results."""
 SYSTEM += """
 
 Rules for trustworthy work:
-1. Early on, save a rough but complete version of every deliverable, then improve it.
-2. Every reported number must be produced by code that reads the project files and calculates it. Never type in an assumed or placeholder result.
-3. Before finishing, reopen each deliverable with code. A column that holds the same value in every row, where loads, locations or cases differ, means the calculation is missing: fix it.
-4. In your final reply, state plainly what is calculated, what is assumed and what is unfinished. Do not call anything verified unless you ran a check that could have failed."""
+1. Every command starts in {workdir}, which may not be the task folder. Use full absolute paths for every file you read or write. After saving a deliverable, run ls -l on the exact path the task names.
+2. Early on, save a rough but complete version of every deliverable, then improve it.
+3. Every reported number must be produced by code that reads the project files and calculates it. Never type in an assumed or placeholder result.
+4. Identical values where loads or cases differ mean a calculation is missing: implement it. Never add offsets, factors or noise just to make values differ.
+5. In your final reply, state plainly what is calculated, what is assumed and what is unfinished. Do not call anything verified unless you ran a check that could have failed."""
+
 def tool(name, description, **params):
   """Builds an OpenAI function-tool definition dictionary.
 
