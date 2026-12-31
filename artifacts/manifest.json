@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-31T12:52:50Z",
+  "created": "2026-12-31T13:40:37Z",
   "harness": {
     "name": "minimal",
     "model_api": "gemini/gemini-3.8-flash",
@@ -14,13 +14,13 @@
       "submission.yaml": "100644 69b62ff8aff0e3f89fffccbc04ede0c5afd44200",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "3e7e6419bfc4783cada0f841fdefabb7b39cce96",
+    "commit": "51aa4ead85a9f8e0fa20227e8ad0dfe88a3371f6",
     "dirty": true
   },
   "tasks": {
     "wind-diaphragm-shear": {
-      "run": "minimal-20261231-123516",
-      "trial": "wind-diaphragm-shear__L45YT9f",
+      "run": "minimal-20261231-132439",
+      "trial": "wind-diaphragm-shear__rAYsNHo",
       "ended": "harness: NonZeroAgentExitCodeError",
       "reward": 0.0,
       "tree": "e5c6f3ee23f59836cec7afef86392b0c92f6c3a26bea213758af154ebf7583a6",
