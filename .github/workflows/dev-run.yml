@@ -1,0 +1,83 @@
+name: dev-run
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model ID copied from Google AI Studio (without 'models/')"
+        required: true
+      tasks:
+        description: "Dev task id(s), comma separated"
+        required: true
+        default: "wind-diaphragm-shear"
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      MODEL: ${{ inputs.model }}
+      TASKS: ${{ inputs.tasks }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the starter harness if the repository does not have it yet
+        run: |
+          git clone --depth 1 https://github.com/google-research/ple.git "$RUNNER_TEMP/ple"
+          if [ ! -f serve.py ]; then
+            S="$RUNNER_TEMP/ple/sample_submissions/minimal"
+            cp "$S/serve.py" "$S/taskbridge.py" "$S/submission.yaml" "$S/requirements.txt" .
+            [ -f LICENSE ] || cp "$RUNNER_TEMP/ple/LICENSE" .
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add serve.py taskbridge.py submission.yaml requirements.txt LICENSE
+            git commit -m "add minimal starter harness"
+            git push origin HEAD
+          fi
+      - name: Check the keys and the model before the long run
+        run: |
+          if [ -z "$HF_TOKEN" ]; then echo "::error::Secret HF_TOKEN is missing"; exit 1; fi
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::Secret GEMINI_API_KEY is missing"; exit 1; fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $HF_TOKEN" \
+            https://huggingface.co/api/datasets/google/physical-engineerings-last-exam/auth-check)
+          if [ "$code" != 200 ]; then echo "::error::Hugging Face said $code. Accept the dataset terms and check the token."; exit 1; fi
+          body=$(jq -n --arg m "${MODEL#models/}" '{model:$m, reasoning_effort:"high", max_completion_tokens:32000,
+            messages:[{role:"user",content:"Say OK"}]}')
+          code=$(curl -s -o "$RUNNER_TEMP/model.json" -w '%{http_code}' \
+            -H "Authorization: Bearer $GEMINI_API_KEY" -H "Content-Type: application/json" -d "$body" \
+            https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)
+          if [ "$code" != 200 ]; then echo "::error::Gemini said $code"; cat "$RUNNER_TEMP/model.json"; exit 1; fi
+          echo "Keys and model are working"
+      - uses: astral-sh/setup-uv@v6
+      - name: Free some disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+      - name: Install Harbor
+        run: uv tool install harbor==0.20.0 --with websockets
+      - name: Run the dev tasks
+        run: |
+          # Use the free Gemini model for this run only; this edit is not committed.
+          sed -i "s|^model_api:.*|model_api: gemini/${MODEL#models/}|" submission.yaml
+          cd "$RUNNER_TEMP/ple"
+          uv run python eval/run.py "$GITHUB_WORKSPACE" --tasks "$TASKS" --trials 1
+      - name: Show the end of the log if something failed
+        if: failure()
+        run: |
+          for f in "$RUNNER_TEMP"/ple/runs/*/attempt*/harbor.log; do
+            [ -f "$f" ] && tail -n 60 "$f"
+          done
+          true
+      - name: Save artifacts to the repository
+        if: always()
+        run: |
+          git checkout -- submission.yaml
+          if [ -d artifacts ]; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add artifacts
+            git commit -m "dev artifacts: ${TASKS} (run on gemini/${MODEL#models/})" || exit 0
+            git pull --rebase
+            git push
+          fi
