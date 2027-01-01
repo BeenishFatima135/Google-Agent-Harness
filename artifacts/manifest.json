@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-31T18:18:43Z",
+  "created": "2027-01-01T05:10:55Z",
   "harness": {
     "name": "minimal",
     "model_api": "gemini/gemini-3.5-flash-lite",
@@ -14,21 +14,49 @@
       "submission.yaml": "100644 964eb8e142a89e32d7aada68c78cd99d2045c8b6",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "3f24096aedc53e42409c74509253ad4dce03dbec",
+    "commit": "c764c57f4923d0a93b7c414a2d31082085e42865",
     "dirty": true
   },
   "tasks": {
     "wind-diaphragm-shear": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "minimal-20261231-180839",
       "trial": "wind-diaphragm-shear__NE7n9wR",
       "ended": "ok",
       "reward": 0.08254,
       "tree": "9f8cb57c913353dcfeed7320d56dc259cd9cf66066be9caf04852d3994b2aed6",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip": "2f13fda8216dcadd3e94f4e330ff13c113381e8d"
       },
       "final_message": "cbfa3588b8fc7bed58c6ee43eaefa79fcbc1a8e7",
+      "deleted": [],
+      "skipped": []
+    },
+    "roof-deck-design": {
+      "run": "minimal-20270101-045232",
+      "trial": "roof-deck-design__ZUxCmxK",
+      "ended": "ok",
+      "reward": 0.080952,
+      "tree": "9f8cb57c913353dcfeed7320d56dc259cd9cf66066be9caf04852d3994b2aed6",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/final_batch4__structural_task7_roof_deck_design__blind/output/submission.zip": "f16a3884e13cff0bdd15d6afadac7d04f5db08e2"
+      },
+      "final_message": "d603b7cafeee02a58886666764fb382339d51357",
+      "deleted": [],
+      "skipped": []
+    },
+    "seismic-diaphragm-shear": {
+      "run": "minimal-20270101-045232",
+      "trial": "seismic-diaphragm-shear__ojxAZRV",
+      "ended": "ok",
+      "reward": 0.193277,
+      "tree": "9f8cb57c913353dcfeed7320d56dc259cd9cf66066be9caf04852d3994b2aed6",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/final_batch4__structural_task6_seismic_diaphragm_shear__blind/output/submission.zip": "65ad0e0f2bb56ed5bc1f429695c7e8237fc50460"
+      },
+      "final_message": "21852093ea5d6ee69384376341e5ea5d481185cd",
       "deleted": [],
       "skipped": []
     }
