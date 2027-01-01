@@ -1,62 +1,60 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2027-01-01T09:27:12Z",
+  "created": "2027-01-01T16:38:51Z",
   "harness": {
     "name": "minimal",
-    "model_api": "gemini/gemini-3.5-flash-lite",
-    "tree": "9f8cb57c913353dcfeed7320d56dc259cd9cf66066be9caf04852d3994b2aed6",
+    "model_api": "gemini/gemini-3.1-flash-lite",
+    "tree": "f17472b50e61f399a8b69c4a86f8433739a611ed2509c4fed12756cadd53c90c",
     "files": {
       ".github/workflows/dev-run.yml": "100644 6ac46cac801a17cd081f203da9ac9dfaa2c36582",
       "LICENSE": "100644 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
       "requirements.txt": "100644 13ba6dbe5a230d71da63dd42ee49e86f580056dc",
       "serve.py": "100644 93f0b0e6512e9a1a9a5a7c5d4adc4a722d8df5e4",
-      "submission.yaml": "100644 964eb8e142a89e32d7aada68c78cd99d2045c8b6",
+      "submission.yaml": "100644 f9cc4202b988df002625883d34ce7c7f4ca0fb25",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "6cba92cf76f2670e25127543237cfd7541ce6add",
+    "commit": "e6a25ffdea1ddd2430009447dc6254548f7b9636",
     "dirty": true
   },
   "tasks": {
     "roof-deck-design": {
-      "run": "minimal-20270101-085241",
-      "trial": "roof-deck-design__TUNe8r3",
+      "run": "minimal-20270101-162926",
+      "trial": "roof-deck-design__ebiSRic",
       "ended": "ok",
-      "reward": 0.1,
-      "tree": "9f8cb57c913353dcfeed7320d56dc259cd9cf66066be9caf04852d3994b2aed6",
+      "reward": 0.038095,
+      "tree": "f17472b50e61f399a8b69c4a86f8433739a611ed2509c4fed12756cadd53c90c",
       "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
-        "filesystem/final_batch4__structural_task7_roof_deck_design__blind/output/submission.zip": "040a2f30663b10c71827cc974bc69a07653637ab"
+        "filesystem/final_batch4__structural_task7_roof_deck_design__blind/output/submission.zip": "9217bbabffd880834f01de092d7322401a0a86bb"
       },
-      "final_message": "cace077ba05af2d6da42e54506a2a1995a0e16b8",
+      "final_message": "4784013512965e0499e2e045d29b5d0df513e361",
       "deleted": [],
       "skipped": []
     },
     "seismic-diaphragm-shear": {
-      "run": "minimal-20270101-085241",
-      "trial": "seismic-diaphragm-shear__6K9DWdk",
+      "run": "minimal-20270101-162926",
+      "trial": "seismic-diaphragm-shear__cB3yGdP",
       "ended": "ok",
-      "reward": 0.17479,
-      "tree": "9f8cb57c913353dcfeed7320d56dc259cd9cf66066be9caf04852d3994b2aed6",
+      "reward": 0.0,
+      "tree": "f17472b50e61f399a8b69c4a86f8433739a611ed2509c4fed12756cadd53c90c",
       "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
-        "filesystem/final_batch4__structural_task6_seismic_diaphragm_shear__blind/output/submission.zip": "e101e77e6173f36ac71178e389e7010080d13f80"
+        "filesystem/final_batch4__structural_task6_seismic_diaphragm_shear__blind/output/submission.zip": "d0fc28cfa0df837784683f8c3f5953bf56e57246"
       },
-      "final_message": "2796875736258106f7c5fbe3c9139f18d77e182c",
+      "final_message": "ca1da484ccea8fa21cf01e0170f2d393002ab0dc",
       "deleted": [],
       "skipped": []
     },
     "wind-diaphragm-shear": {
-      "run": "minimal-20270101-085241",
-      "trial": "wind-diaphragm-shear__WntFykn",
+      "run": "minimal-20270101-162926",
+      "trial": "wind-diaphragm-shear__tLfUNnn",
       "ended": "ok",
-      "reward": 0.036508,
-      "tree": "9f8cb57c913353dcfeed7320d56dc259cd9cf66066be9caf04852d3994b2aed6",
+      "reward": 0.0,
+      "tree": "f17472b50e61f399a8b69c4a86f8433739a611ed2509c4fed12756cadd53c90c",
       "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-      "files": {
-        "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip": "d2e6cfca02167eb255018196483865837218ef71"
-      },
-      "final_message": "c5a9d119710ba74b4b861bc089bd9e7f689ae33e",
+      "files": {},
+      "final_message": "81b9870d58bd84ad4f7fa86b9a6e0bfaf3a8dd09",
       "deleted": [],
       "skipped": []
     }
